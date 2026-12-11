@@ -2,6 +2,14 @@
   "about": "Every pushed update gets the next version (newest first). The game shows the newest one in the bottom-right corner; the admin page lists them all.",
   "versions": [
     {
+      "version": "0.4.395",
+      "date": "2026-12-12",
+      "title": "Sakura District: the cast you picked",
+      "notes": [
+        "Sakura District: all 102 lines re-voiced again with the cast chosen from the audition - Aoi is Sakura, Hana is Kira, Yuzu is Vivian, Command is Philip, the pilot is Kai, the station announcer is a bilingual Japanese voice, Sayo is Lia, Mei is Tonia and the masked woman is Shannon. Two takes of every line, and the better one kept."
+      ]
+    },
+    {
       "version": "0.4.394",
       "date": "2026-12-12",
       "title": "Sakura District: a new cast and a new score",

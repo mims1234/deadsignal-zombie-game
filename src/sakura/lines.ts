@@ -39,15 +39,15 @@ export interface VoiceLine {
 }
 
 const CAST: Record<Speaker, { voice: string; how: string; chain: Chain }> = {
-  AOI: { voice: 'PMywtDIkmVxlM8xUM9s8' /* Satsuki */, how: 'a gentle young Japanese shrine maiden, long dead, speaking over an old radio: soft, sorrowful, calm, kind', chain: 'relay' },
-  HANA: { voice: 'dmWfLQZJq7wNPv9WmtiM' /* Emma */, how: 'a squad leader in her late twenties on a headset: steady, warm, quietly in command', chain: 'radio' },
-  YUZU: { voice: 'j08RBkJwvXYv5AZ961JE' /* Annika */, how: 'a younger squad member on a headset: quick, wry, nervous humour over real fear', chain: 'radio' },
-  COMMAND: { voice: 'qQ6yw8h6WDUGtFoZPHRq' /* Jacob L. */, how: 'a military commander on a radio from far away: calm, clipped, authoritative', chain: 'radio' },
-  PILOT: { voice: 'QEj0heL4nQHjaGrihlr0' /* Steven Casteel */, how: 'a helicopter pilot on the radio over rotor noise: tense, fast, professional', chain: 'radio' },
-  PA: { voice: 'c2XJrw7TvNGtOc6r0ijG' /* Harune */, how: 'a calm Japanese railway announcer on station loudspeakers: polite, measured, flat', chain: 'pa' },
-  SAYO: { voice: 'mJiaxdei54CMciYXeCtS' /* Seraphina */, how: 'a once-beautiful actress, now a monster: dreamy, theatrical, broken, echoing in a theatre', chain: 'stage' },
-  MEI: { voice: 'fUjY9K2nAIwlALOwSiwc' /* Yui */, how: 'a young pop idol, far away, voice worn out from singing for years: sweet, hollow, lonely', chain: 'far' },
-  MASK: { voice: 'nbk2esDn4RRk4cVDdoiE' /* Alice */, how: 'a woman whispering right behind you: slow, soft, unsettling', chain: 'close' },
+  AOI: { voice: 'R1LhBz1HkGC0EKSMHe1z' /* Sakura */, how: 'a gentle young Japanese shrine maiden, long dead, speaking over an old radio: soft, sorrowful, calm, kind', chain: 'relay' },
+  HANA: { voice: 'W3C2vBPukr5b5jvoXhPK' /* Kira X */, how: 'a squad leader in her late twenties on a headset: steady, warm, quietly in command', chain: 'radio' },
+  YUZU: { voice: 'luVEyhT3CocLZaLBps8v' /* Vivian */, how: 'a younger squad member on a headset: quick, wry, nervous humour over real fear', chain: 'radio' },
+  COMMAND: { voice: 'exurTFaGNF2gnRcPNH8I' /* Philip */, how: 'a military commander on a radio from far away: calm, clipped, authoritative', chain: 'radio' },
+  PILOT: { voice: '7ktJCfz71Z44ppWOelh3' /* Kai */, how: 'a helicopter pilot on the radio over rotor noise: tense, fast, professional', chain: 'radio' },
+  PA: { voice: 'HBr48ROZd1B2dv74C8bN' /* Bilingual Sakura */, how: 'a calm Japanese railway announcer on station loudspeakers: polite, measured, flat', chain: 'pa' },
+  SAYO: { voice: 'u6a6bRv82Zfi9NzoIqvt' /* Lia */, how: 'a once-beautiful actress, now a monster: dreamy, theatrical, broken, echoing in a theatre', chain: 'stage' },
+  MEI: { voice: 'ui11Rd52NKH2DbWlcbvw' /* Tonia */, how: 'a young pop idol, far away, voice worn out from singing for years: sweet, hollow, lonely', chain: 'far' },
+  MASK: { voice: 'geVuXdUpU0lgUukWJCUE' /* Shannon B */, how: 'a woman whispering right behind you: slow, soft, unsettling', chain: 'close' },
 };
 
 const L = (id: string, who: Speaker, text: string, tag: string, match?: string): VoiceLine => {
