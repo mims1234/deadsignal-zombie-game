@@ -81,6 +81,11 @@ export class SakuraVoice {
   private voiceVerb: GainNode | null = null;
   private noise: AudioBuffer | null = null;
   private readonly buffers = new Map<string, AudioBuffer>();
+  /** The score stays compressed until a cue plays (a minute of decoded stereo is ~21 MB); two decoded at most. */
+  private readonly musicBytes = new Map<string, ArrayBuffer>();
+  private readonly musicDecoded = new Map<string, AudioBuffer>();
+  private wantCue: string | null = null;
+  private readonly decoding = new Set<string>();
   private loading: Promise<void> | null = null;
   private queue: Request[] = [];
   private seq = 0;
@@ -120,7 +125,9 @@ export class SakuraVoice {
         files.map(async (f) => {
           try {
             const r = await fetch(`${this.bank.base}${f}?v=${VERSION}`);
-            if (r.ok) this.buffers.set(f.replace(/^(voice|music)\//, '').replace(/\.mp3$/, ''), await off.decodeAudioData(await r.arrayBuffer()));
+            const id = f.replace(/^(voice|music)\//, '').replace(/\.mp3$/, '');
+            if (r.ok && f.startsWith('music/')) this.musicBytes.set(id, await r.arrayBuffer());
+            else if (r.ok) this.buffers.set(id, await off.decodeAudioData(await r.arrayBuffer()));
           } catch {
             /* a missing file is a caption */
           }
@@ -432,8 +439,30 @@ export class SakuraVoice {
       old.src.stop(t + fade + 0.2);
       this.music = null;
     }
-    const buf = id ? this.buffers.get(id) : undefined;
-    if (!id || !buf) return;
+    this.wantCue = id;
+    if (!id) return;
+    const buf = this.musicDecoded.get(id);
+    if (buf) return this.startCue(id, buf, fade);
+    const bytes = this.musicBytes.get(id);
+    if (!bytes || this.decoding.has(id)) return;
+    this.decoding.add(id);
+    ctx.decodeAudioData(bytes.slice(0)).then(
+      (b) => {
+        this.decoding.delete(id);
+        // keep the cue just faded out (it may come back) and this one
+        for (const k of this.musicDecoded.keys()) if (k !== id && k !== old?.id) this.musicDecoded.delete(k);
+        this.musicDecoded.set(id, b);
+        if (this.wantCue === id && !this.music) this.startCue(id, b, fade);
+      },
+      () => {
+        this.decoding.delete(id); // an unreadable file is silence
+      },
+    );
+  }
+
+  private startCue(id: string, buf: AudioBuffer, fade: number): void {
+    const ctx = this.ctx!;
+    const t = ctx.currentTime;
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.loop = this.bank.cues.find((c) => c.id === id)?.loop ?? false;

@@ -1,7 +1,7 @@
 /**
  * Everything the Sakura District says aloud. Each line is a file in `public/sakura/voice/` (`<id>.mp3`, made by
- * `scripts/sakura-audio.mjs`: ElevenLabs v4 through OpenRouter, the best of several takes, each judged by an audio
- * model); `text` is the caption, `say` what the generator is given (direction in brackets), `how` the delivery asked
+ * the ElevenLabs connector with Eleven v4 and Voice Library voices (`voice` is the ElevenLabs voice id), the better
+ * of two takes; `scripts/sakura-eleven.mjs` does the same with an API key); `text` is the caption, `say` what the generator is given (direction in brackets), `how` the delivery asked
  * for. The voice director (`voice.ts`) plays them one at a time, by kind (`LineKind`), so none is lost when the player
  * does two things at once.
  *
@@ -39,15 +39,15 @@ export interface VoiceLine {
 }
 
 const CAST: Record<Speaker, { voice: string; how: string; chain: Chain }> = {
-  AOI: { voice: 'alice', how: 'a gentle young Japanese shrine maiden, long dead, speaking over an old radio: soft, sorrowful, calm, kind', chain: 'relay' },
-  HANA: { voice: 'sarah', how: 'a squad leader in her late twenties on a headset: steady, warm, quietly in command', chain: 'radio' },
-  YUZU: { voice: 'jessica', how: 'a younger squad member on a headset: quick, wry, nervous humour over real fear', chain: 'radio' },
-  COMMAND: { voice: 'will', how: 'a military commander on a radio from far away: calm, clipped, authoritative', chain: 'radio' },
-  PILOT: { voice: 'eric', how: 'a helicopter pilot on the radio over rotor noise: tense, fast, professional', chain: 'radio' },
-  PA: { voice: 'river', how: 'a calm Japanese railway announcer on station loudspeakers: polite, measured, flat', chain: 'pa' },
-  SAYO: { voice: 'matilda', how: 'a once-beautiful actress, now a monster: dreamy, theatrical, broken, echoing in a theatre', chain: 'stage' },
-  MEI: { voice: 'lily', how: 'a young pop idol, far away, voice worn out from singing for years: sweet, hollow, lonely', chain: 'far' },
-  MASK: { voice: 'lily', how: 'a woman whispering right behind you: slow, soft, unsettling', chain: 'close' },
+  AOI: { voice: 'PMywtDIkmVxlM8xUM9s8' /* Satsuki */, how: 'a gentle young Japanese shrine maiden, long dead, speaking over an old radio: soft, sorrowful, calm, kind', chain: 'relay' },
+  HANA: { voice: 'dmWfLQZJq7wNPv9WmtiM' /* Emma */, how: 'a squad leader in her late twenties on a headset: steady, warm, quietly in command', chain: 'radio' },
+  YUZU: { voice: 'j08RBkJwvXYv5AZ961JE' /* Annika */, how: 'a younger squad member on a headset: quick, wry, nervous humour over real fear', chain: 'radio' },
+  COMMAND: { voice: 'qQ6yw8h6WDUGtFoZPHRq' /* Jacob L. */, how: 'a military commander on a radio from far away: calm, clipped, authoritative', chain: 'radio' },
+  PILOT: { voice: 'QEj0heL4nQHjaGrihlr0' /* Steven Casteel */, how: 'a helicopter pilot on the radio over rotor noise: tense, fast, professional', chain: 'radio' },
+  PA: { voice: 'c2XJrw7TvNGtOc6r0ijG' /* Harune */, how: 'a calm Japanese railway announcer on station loudspeakers: polite, measured, flat', chain: 'pa' },
+  SAYO: { voice: 'mJiaxdei54CMciYXeCtS' /* Seraphina */, how: 'a once-beautiful actress, now a monster: dreamy, theatrical, broken, echoing in a theatre', chain: 'stage' },
+  MEI: { voice: 'fUjY9K2nAIwlALOwSiwc' /* Yui */, how: 'a young pop idol, far away, voice worn out from singing for years: sweet, hollow, lonely', chain: 'far' },
+  MASK: { voice: 'nbk2esDn4RRk4cVDdoiE' /* Alice */, how: 'a woman whispering right behind you: slow, soft, unsettling', chain: 'close' },
 };
 
 const L = (id: string, who: Speaker, text: string, tag: string, match?: string): VoiceLine => {
@@ -72,7 +72,7 @@ export const LINES: readonly VoiceLine[] = [
   L('cmd_glow', 'COMMAND', 'Something glowing where that one fell - whatever this place was cooking, it is on our side for once. Walk through it.', 'puzzled, then dry'),
   L('cmd_lost_hana', 'COMMAND', "We lost Hana. Keep the other one breathing.", 'grim, controlled', 'We lost Hana. Keep the other one breathing.'),
   L('cmd_lost_yuzu', 'COMMAND', "We lost Yuzu. Keep the other one breathing.", 'grim, controlled', 'We lost Yuzu. Keep the other one breathing.'),
-  L('pilot_approach', 'PILOT', 'Bird on approach. Mark your position.', 'tense, over rotors', 'Bird on approach. Mark your position.'),
+  L('pilot_approach', 'PILOT', 'Bird on approach. Mark your position.', 'shouting, urgent, clipped', 'Bird on approach. Mark your position.'),
   L('pilot_hot', 'PILOT', 'Coming in hot - clear the pad!', 'shouting over rotors', 'Coming in hot - clear the pad!'),
   L('pilot_ground', 'PILOT', "We're on the ground - get aboard, now!", 'shouting, urgent', "We're on the ground - get aboard, now!"),
 
@@ -123,7 +123,7 @@ export const LINES: readonly VoiceLine[] = [
   L('kind_kuchisake', 'HANA', 'The masked woman. Keep your eyes on her - she only moves when nobody looks.', 'low, tense'),
   L('kind_jorogumo', 'YUZU', 'Legs. So many legs. Look up in the tunnels.', 'disgusted, scared'),
   L('kind_miko', 'HANA', 'A shrine maiden. Drop her before she sings - she calls them.', 'urgent'),
-  L('kind_idol', 'YUZU', "It's her, from the posters. Don't listen. Shoot.", 'tense'),
+  L('kind_idol', 'YUZU', "It's her, from the posters. Don't listen. Shoot.", 'nervous, urgent, quick'),
   L('kind_oni', 'HANA', "Oni. Don't let it reach you. Back up and keep shooting.", 'urgent'),
   L('kind_court', 'YUZU', 'Rifles - those are people! Get behind something!', 'shouting'),
   L('kind_empress', 'HANA', "That's her. Sayo Kurenai. Everything starts with her.", 'quiet, grim'),
@@ -182,6 +182,8 @@ export const BY_TEXT: ReadonlyMap<string, string> = new Map([...LINES.map((l) =>
 export interface Cue {
   id: string;
   loop: boolean;
+  /** Exact length in seconds (`scripts/sakura-eleven.mjs` cuts loops to it with a crossfaded seam). */
+  seconds: number;
   prompt: string;
 }
 
@@ -189,26 +191,31 @@ export const CUES: readonly Cue[] = [
   {
     id: 'dusk',
     loop: true,
-    prompt: 'A 30-second seamless loop for a melancholy survival game at dusk in an abandoned Japanese city full of cherry blossoms. Instruments: a soft koto playing a slow, sparse pentatonic melody, a breathy shakuhachi answering it now and then, a low warm synth pad underneath, distant wind chimes. Slow (60 bpm), quiet, sad and beautiful, no drums, no vocals. 0-10 s: the pad and one koto phrase. 10-20 s: the shakuhachi answers. 20-30 s: koto again, ending where it began so it loops.',
+    seconds: 60,
+    prompt: 'Instrumental game score, 60 BPM, D minor pentatonic, seamless loop. Melancholy survival at dusk in an abandoned Japanese city full of falling cherry blossoms. A soft koto plays a slow, sparse melody; a breathy shakuhachi answers it now and then; a low warm analogue pad holds underneath; distant wind chimes. Quiet, sad and beautiful, no drums, no vocals. The same gentle level from start to end, no intro and no ending, so it loops.',
   },
   {
     id: 'bloom',
     loop: true,
-    prompt: 'A 30-second seamless loop for a horror game under a blood-red moon in a Japanese city where every cherry tree has turned crimson. Instruments: deep slow taiko hits, a detuned koto, low drones, a choir humming far away, a temple bell now and then. 70 bpm, ominous, sacred and frightening, no lyrics. Even level throughout so it loops cleanly.',
+    seconds: 60,
+    prompt: 'Instrumental horror game score, 70 BPM, C minor, seamless loop. A blood-red moon over a Japanese city where every cherry tree has turned crimson. Deep slow taiko hits, a detuned koto, low drones, a distant choir humming without words, a temple bell now and then. Ominous, sacred and frightening. Even intensity throughout, no intro and no ending, so it loops.',
   },
   {
     id: 'procession',
     loop: true,
-    prompt: 'A 30-second seamless loop for an intense last stand on a hilltop while a helicopter comes in and an endless procession of the dead climbs toward you under a red moon. Instruments: driving taiko ensemble, fast shamisen ostinato, low strings, rising synth pulses, distant choir. 130 bpm, relentless and heroic, no vocals, constant intensity so it loops.',
+    seconds: 60,
+    prompt: 'Instrumental action game score, 130 BPM, E minor, seamless loop. An intense last stand on a hilltop while an endless procession of the dead climbs toward you under a red moon. Driving taiko ensemble, a fast shamisen ostinato, low staccato strings, rising synth pulses, a distant wordless choir. Relentless and heroic, constant high intensity, no intro and no ending, so it loops.',
   },
   {
     id: 'kisaragi',
     loop: true,
-    prompt: 'A 30-second seamless loop for a ghostly railway platform that exists on no map, under a red moon, the dead waiting for their train. Instruments: a slow music box melody slightly out of tune, soft reverse cymbals, a far station departure chime, a deep hum. Very slow, eerie, gentle and sad, no drums, no vocals.',
+    seconds: 60,
+    prompt: 'Instrumental ambient horror score, very slow, A minor, seamless loop. A ghostly railway platform that exists on no map, the dead waiting for their train under a red moon. A slow music box melody slightly out of tune, soft reversed cymbals, a far-off station departure chime, a deep low hum. Eerie, gentle and sad, no drums, no vocals, the same level throughout so it loops.',
   },
   {
     id: 'home',
     loop: false,
-    prompt: 'A 30-second ending piece for a game where the dead of a Japanese city are finally laid to rest at dawn. Instruments: koto and piano together playing a warm, hopeful pentatonic theme, soft strings swelling, wind chimes. 0-10 s: piano alone, quiet. 10-22 s: koto and strings join and rise. 22-30 s: resolves gently and fades to silence.',
+    seconds: 45,
+    prompt: 'Instrumental ending theme for a game, 72 BPM, G major pentatonic, 45 seconds. The dead of a Japanese city are finally laid to rest at dawn. 0-12 s: solo piano, quiet and warm. 12-32 s: koto joins on the melody, soft strings swell and rise, wind chimes. 32-45 s: it resolves gently on the home chord and fades to silence. Hopeful, tender, no drums, no vocals.',
   },
 ];

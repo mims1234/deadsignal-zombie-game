@@ -2,6 +2,16 @@
   "about": "Every pushed update gets the next version (newest first). The game shows the newest one in the bottom-right corner; the admin page lists them all.",
   "versions": [
     {
+      "version": "0.4.394",
+      "date": "2026-12-12",
+      "title": "Sakura District: a new cast and a new score",
+      "notes": [
+        "Sakura District: every one of the 102 lines is re-voiced with ElevenLabs v4 and a new cast picked from the Voice Library - Aoi with a soft Japanese accent, a new Hana, Yuzu, Command and pilot, a real Japanese announcer for Sakuragi station, a regal Sayo, Mei and the whispering masked woman. Two takes of every line, and the better one kept.",
+        "Sakura District: the five music cues are new (ElevenLabs Music). The four loops run 60 seconds instead of 30, with a crossfaded seam so you can't hear where they repeat, and the ending theme runs 45 seconds.",
+        "Sakura District and the Asylum: music now loads into memory only when it starts playing, so the longer score costs weak phones no extra memory."
+      ]
+    },
+    {
       "version": "0.4.393",
       "date": "2026-11-26",
       "title": "HIRASAKA: open stairs, and the deep's needs said up top",
